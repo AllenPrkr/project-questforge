@@ -3,6 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import { connectDatabase } from './config/db.js';
 import authRoutes from './routes/auth.js';
+import campaignRoutes from './routes/campaigns.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -11,6 +12,7 @@ app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
+app.use('/api/campaigns', campaignRoutes);
 
 app.get('/api/health', (_request, response) => {
   response.json({ status: 'ok', app: 'QuestForge' });
