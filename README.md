@@ -51,6 +51,19 @@ Respuesta esperada:
 { "status": "ok", "app": "QuestForge" }
 ```
 
+## API de contenido D&D
+
+El backend expone un proxy seguro hacia la API externa, sin requerir una clave:
+
+```text
+GET /api/dnd/monsters
+GET /api/dnd/spells
+GET /api/dnd/classes
+GET /api/dnd/races
+GET /api/dnd/equipment
+GET /api/dnd/{recurso}/{index}
+```
+
 ## Estado del proyecto
 
 Proyecto final de TripleTen — Etapa 0 completada. La implementación se desarrollará por tareas pequeñas y se registrará en el tablero de GitHub Projects.

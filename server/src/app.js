@@ -4,6 +4,7 @@ import express from 'express';
 import { connectDatabase } from './config/db.js';
 import authRoutes from './routes/auth.js';
 import campaignRoutes from './routes/campaigns.js';
+import dndRoutes from './routes/dnd.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -13,6 +14,7 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/campaigns', campaignRoutes);
+app.use('/api/dnd', dndRoutes);
 
 app.get('/api/health', (_request, response) => {
   response.json({ status: 'ok', app: 'QuestForge' });
