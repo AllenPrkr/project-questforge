@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import cors from 'cors';
 import express from 'express';
+import { connectDatabase } from './config/db.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -16,6 +17,16 @@ app.use((_request, response) => {
   response.status(404).json({ message: 'Ruta no encontrada' });
 });
 
-app.listen(port, () => {
-  console.log(`QuestForge API escuchando en http://localhost:${port}`);
-});
+async function startServer() {
+  try {
+    await connectDatabase();
+    app.listen(port, () => {
+      console.log(`QuestForge API escuchando en http://localhost:${port}`);
+    });
+  } catch (error) {
+    console.error('No se pudo conectar con MongoDB:', error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
