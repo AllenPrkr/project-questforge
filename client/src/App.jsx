@@ -41,7 +41,7 @@ function App() {
         if (!response.ok) throw new Error('No pudimos cargar el compendio.')
         const data = await response.json()
         setMonsters(data.results || [])
-      } catch (error) {
+      } catch {
         setApiError('No pudimos conectar con el compendio. Comprueba que el backend esté activo.')
       } finally {
         setIsLoadingMonsters(false)
