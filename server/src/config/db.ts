@@ -8,8 +8,7 @@ export async function connectDatabase(): Promise<boolean> {
     return false;
   }
 
-  await mongoose.connect(MONGODB_URI);
+  await mongoose.connect(MONGODB_URI, { maxPoolSize: 10 });
   console.log('Conexión con MongoDB establecida.');
   return true;
 }
-

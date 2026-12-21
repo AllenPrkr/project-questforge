@@ -34,8 +34,9 @@ router.post('/', async (request, response) => {
 
 router.get('/:id', async (request, response) => {
   if (!validId(request.params.id)) { response.status(404).json({ message: 'Campaña no encontrada.' }); return; }
-  const campaign = await Campaign.findOne({ _id: request.params.id, owner: userId(request) });
+  const campaign = await Campaign.findById(request.params.id);
   if (!campaign) { response.status(404).json({ message: 'Campaña no encontrada.' }); return; }
+  if (campaign.owner.toString() !== userId(request)) { response.status(403).json({ message: 'No tienes permiso para ver esta campaña.' }); return; }
   response.json(campaign);
 });
 
@@ -50,17 +51,19 @@ router.patch('/:id', async (request, response) => {
   }
   if (request.body.description !== undefined) updates.description = String(request.body.description).trim();
   if (request.body.system !== undefined) updates.system = String(request.body.system).trim();
-  const campaign = await Campaign.findOneAndUpdate(
-    { _id: request.params.id, owner: userId(request) }, updates, { new: true, runValidators: true },
-  );
-  if (!campaign) { response.status(404).json({ message: 'Campaña no encontrada.' }); return; }
+  const existing = await Campaign.findById(request.params.id);
+  if (!existing) { response.status(404).json({ message: 'Campaña no encontrada.' }); return; }
+  if (existing.owner.toString() !== userId(request)) { response.status(403).json({ message: 'No tienes permiso para modificar esta campaña.' }); return; }
+  const campaign = await Campaign.findByIdAndUpdate(request.params.id, updates, { new: true, runValidators: true });
   response.json(campaign);
 });
 
 router.delete('/:id', async (request, response) => {
   if (!validId(request.params.id)) { response.status(404).json({ message: 'Campaña no encontrada.' }); return; }
-  const campaign = await Campaign.findOneAndDelete({ _id: request.params.id, owner: userId(request) });
+  const campaign = await Campaign.findById(request.params.id);
   if (!campaign) { response.status(404).json({ message: 'Campaña no encontrada.' }); return; }
+  if (campaign.owner.toString() !== userId(request)) { response.status(403).json({ message: 'No tienes permiso para eliminar esta campaña.' }); return; }
+  await Campaign.deleteOne({ _id: request.params.id });
   response.status(204).send();
 });
 

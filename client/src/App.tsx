@@ -1,31 +1,69 @@
-import { useState } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/AppLayout'
-import { CampaignsPage } from './pages/CampaignsPage'
+import { ProtectedRoute } from './components/ProtectedRoute'
+import { AuthProvider, useAuth } from './context/AuthContext'
 import { AboutPage } from './pages/AboutPage'
+import { AuthPage } from './pages/AuthPage'
+import { CampaignsPage } from './pages/CampaignsPage'
 import { CompendiumPage } from './pages/CompendiumPage'
 import { HomePage } from './pages/HomePage'
-import { NotesPage } from './pages/NotesPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import type { Campaign, Monster } from './types'
+import { NotesPage } from './pages/NotesPage'
+import { createCampaign, deleteCampaign, getCampaigns } from './utils/api'
+import type { Campaign, CampaignColor, Monster } from './types'
 import './App.css'
 
-const initialCampaigns: Campaign[] = [
-  { id: 'sample-1', name: 'La cripta de los ecos', description: 'Una expedición bajo las ruinas de Valdoria.', system: 'D&D 5e', updatedAt: 'Última sesión hace 2 días', color: 'violet' },
-  { id: 'sample-2', name: 'Fronteras de Eldoria', description: 'Intriga, dragones y un reino al borde de la guerra.', system: 'D&D 5e', updatedAt: 'Última sesión hace 8 días', color: 'gold' },
-]
 const previewMonsters: Monster[] = [
-  { index: 'aboleth', name: 'Aboleth' },
-  { index: 'ancient-red-dragon', name: 'Ancient Red Dragon' },
-  { index: 'beholder', name: 'Beholder' },
-  { index: 'blink-dog', name: 'Blink Dog' },
+  { index: 'aboleth', name: 'Aboleth' }, { index: 'ancient-red-dragon', name: 'Ancient Red Dragon' },
+  { index: 'beholder', name: 'Beholder' }, { index: 'blink-dog', name: 'Blink Dog' },
 ]
 
-function App() {
-  const [campaigns, setCampaigns] = useState(initialCampaigns)
-  const createCampaign = () => setCampaigns((current) => [{ id: `sample-${Date.now()}`, name: 'Nueva campaña', description: 'Lista para escribir la próxima aventura.', system: 'D&D 5e', updatedAt: 'Creada ahora', color: 'teal' }, ...current])
-
-  return <BrowserRouter><Routes><Route element={<AppLayout />}><Route path="/" element={<HomePage campaigns={campaigns} monsters={previewMonsters} onCreateCampaign={createCampaign} />} /><Route path="/campaigns" element={<CampaignsPage campaigns={campaigns} onCreateCampaign={createCampaign} />} /><Route path="/compendium" element={<CompendiumPage />} /><Route path="/notes" element={<NotesPage />} /><Route path="/about" element={<AboutPage />} /><Route path="*" element={<NotFoundPage />} /></Route></Routes></BrowserRouter>
+function mapCampaign(campaign: Awaited<ReturnType<typeof getCampaigns>>[number], index = 0): Campaign {
+  const colors: CampaignColor[] = ['violet', 'gold', 'teal']
+  return { id: campaign._id, name: campaign.name, description: campaign.description, system: campaign.system, updatedAt: new Date(campaign.updatedAt).toLocaleDateString('es-MX'), color: colors[index % colors.length] }
 }
 
+function AppRoutes() {
+  const { user } = useAuth()
+  const [campaigns, setCampaigns] = useState<Campaign[]>([])
+  const [campaignError, setCampaignError] = useState('')
+
+  useEffect(() => {
+    if (!user) { setCampaigns([]); return }
+    getCampaigns().then((items) => setCampaigns(items.map(mapCampaign))).catch((error: unknown) => setCampaignError(error instanceof Error ? error.message : 'No se pudieron cargar las campañas.'))
+  }, [user])
+
+  async function handleCreateCampaign() {
+    const name = window.prompt('Nombre de la campaña')?.trim()
+    if (!name) return
+    try {
+      const campaign = await createCampaign({ name, description: 'Una nueva aventura de QuestForge.', system: 'D&D 5e' })
+      setCampaigns((current) => [mapCampaign(campaign, current.length), ...current]); setCampaignError('')
+    } catch (error) { setCampaignError(error instanceof Error ? error.message : 'No se pudo crear la campaña.') }
+  }
+
+  async function handleDeleteCampaign(id: string) {
+    try { await deleteCampaign(id); setCampaigns((current) => current.filter((campaign) => campaign.id !== id)); setCampaignError('') }
+    catch (error) { setCampaignError(error instanceof Error ? error.message : 'No se pudo eliminar la campaña.') }
+  }
+
+  return <Routes>
+    <Route path="/signin" element={user ? <Navigate to="/campaigns" replace /> : <AuthPage mode="signin" />} />
+    <Route path="/signup" element={user ? <Navigate to="/campaigns" replace /> : <AuthPage mode="signup" />} />
+    <Route element={<AppLayout />}>
+      <Route path="/" element={<HomePage campaigns={campaigns} monsters={previewMonsters} onCreateCampaign={handleCreateCampaign} />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/campaigns" element={<CampaignsPage campaigns={campaigns} onCreateCampaign={handleCreateCampaign} onDeleteCampaign={handleDeleteCampaign} error={campaignError} />} />
+        <Route path="/notes" element={<NotesPage />} />
+      </Route>
+      <Route path="/compendium" element={<CompendiumPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Route>
+  </Routes>
+}
+
+function App() { return <BrowserRouter><AuthProvider><AppRoutes /></AuthProvider></BrowserRouter> }
 export default App
+

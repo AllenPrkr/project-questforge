@@ -2,8 +2,11 @@ import bcrypt from 'bcryptjs';
 import { Router, type Request, type Response } from 'express';
 import jwt from 'jsonwebtoken';
 import User, { type UserDocument } from '../models/User.js';
+import rateLimit from 'express-rate-limit';
+import { AUTH_RATE_LIMIT_MAX, AUTH_RATE_LIMIT_WINDOW } from '../config/constants.js';
 
 const router = Router();
+const authLimiter = rateLimit({ windowMs: AUTH_RATE_LIMIT_WINDOW, max: AUTH_RATE_LIMIT_MAX, standardHeaders: true, legacyHeaders: false });
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function publicUser(user: UserDocument) {
@@ -54,7 +57,7 @@ async function signIn(request: Request, response: Response): Promise<void> {
   response.json({ token: createToken(user._id.toString()), user: publicUser(user) });
 }
 
-router.post(['/signup', '/register'], signUp);
-router.post(['/signin', '/login'], signIn);
+router.post(['/signup', '/register'], authLimiter, signUp);
+router.post(['/signin', '/login'], authLimiter, signIn);
 
 export default router;
