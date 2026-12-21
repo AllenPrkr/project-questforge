@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-export async function connectDatabase() {
+export async function connectDatabase(): Promise<boolean> {
   const { MONGODB_URI } = process.env;
 
   if (!MONGODB_URI) {
@@ -12,3 +12,4 @@ export async function connectDatabase() {
   console.log('Conexión con MongoDB establecida.');
   return true;
 }
+
