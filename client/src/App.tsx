@@ -25,14 +25,14 @@ function mapCampaign(campaign: Awaited<ReturnType<typeof getCampaigns>>[number],
 }
 
 function AppRoutes() {
-  const { user } = useAuth()
+  const { currentUser } = useAuth()
   const [campaigns, setCampaigns] = useState<Campaign[]>([])
   const [campaignError, setCampaignError] = useState('')
 
   useEffect(() => {
-    if (!user) { setCampaigns([]); return }
+    if (!currentUser) { setCampaigns([]); return }
     getCampaigns().then((items) => setCampaigns(items.map(mapCampaign))).catch((error: unknown) => setCampaignError(error instanceof Error ? error.message : 'No se pudieron cargar las campañas.'))
-  }, [user])
+  }, [currentUser])
 
   async function handleCreateCampaign() {
     const name = window.prompt('Nombre de la campaña')?.trim()
@@ -49,8 +49,8 @@ function AppRoutes() {
   }
 
   return <Routes>
-    <Route path="/signin" element={user ? <Navigate to="/campaigns" replace /> : <AuthPage mode="signin" />} />
-    <Route path="/signup" element={user ? <Navigate to="/campaigns" replace /> : <AuthPage mode="signup" />} />
+    <Route path="/signin" element={currentUser ? <Navigate to="/campaigns" replace /> : <AuthPage mode="signin" />} />
+    <Route path="/signup" element={currentUser ? <Navigate to="/campaigns" replace /> : <AuthPage mode="signup" />} />
     <Route element={<AppLayout />}>
       <Route path="/" element={<HomePage campaigns={campaigns} monsters={previewMonsters} onCreateCampaign={handleCreateCampaign} />} />
       <Route element={<ProtectedRoute />}>
@@ -66,4 +66,3 @@ function AppRoutes() {
 
 function App() { return <BrowserRouter><AuthProvider><AppRoutes /></AuthProvider></BrowserRouter> }
 export default App
-
