@@ -68,6 +68,13 @@ GET /api/dnd/equipment
 GET /api/dnd/{recurso}/{index}
 ```
 
+## Aplicación desplegada
+
+- Frontend: [QuestForge en Vercel](https://project-questforge.vercel.app)
+- API: [QuestForge API en Render](https://project-questforge.onrender.com)
+- Health check: [GET /api/health](https://project-questforge.onrender.com/api/health)
+- Base de datos: MongoDB Atlas
+
 ## Estado del proyecto
 
 Proyecto final de TripleTen — Etapa 1.1 en la rama `stage-frontend`. La interfaz cuenta con estructura TypeScript, componentes reutilizables, rutas, diseño responsive y estado de carga/error para el compendio.
