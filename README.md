@@ -8,7 +8,7 @@ QuestForge permitirá crear campañas, administrar personajes, consultar conteni
 
 ## Tecnologías
 
-- Frontend: React + Vite
+- Frontend: React + TypeScript + Vite + React Router
 - Backend: Node.js + Express
 - Base de datos: MongoDB
 - API externa: [D&D 5e API](https://docs.dnd5eapi.co/2024/introduction)
@@ -16,7 +16,11 @@ QuestForge permitirá crear campañas, administrar personajes, consultar conteni
 ## Estructura
 
 ```text
-client/  # aplicación React
+client/  # aplicación React/TypeScript
+  src/components/  # componentes reutilizables
+  src/pages/       # pantallas y rutas
+  src/utils/       # peticiones a APIs
+  src/types.ts     # tipos compartidos
 server/  # API Express y acceso a datos
 ```
 
@@ -66,4 +70,4 @@ GET /api/dnd/{recurso}/{index}
 
 ## Estado del proyecto
 
-Proyecto final de TripleTen — Etapa 0 completada. La implementación se desarrollará por tareas pequeñas y se registrará en el tablero de GitHub Projects.
+Proyecto final de TripleTen — Etapa 1.1 en la rama `stage-frontend`. La interfaz cuenta con estructura TypeScript, componentes reutilizables, rutas, diseño responsive y estado de carga/error para el compendio.
