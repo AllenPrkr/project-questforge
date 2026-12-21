@@ -1,0 +1,17 @@
+export const MESSAGES = {
+  authRequired: 'Se requiere autenticación.',
+  authNotConfigured: 'La autenticación no está configurada.',
+  invalidToken: 'El token no es válido o expiró.',
+  invalidCredentials: 'Nombre, email o contraseña no válidos.',
+  duplicateEmail: 'Ya existe una cuenta con ese email.',
+  invalidLogin: 'Email o contraseña incorrectos.',
+  userNotFound: 'Usuario no encontrado.',
+  campaignNotFound: 'Campaña no encontrada.',
+  campaignNameTooShort: 'El nombre debe tener al menos 2 caracteres.',
+  campaignViewForbidden: 'No tienes permiso para ver esta campaña.',
+  campaignUpdateForbidden: 'No tienes permiso para modificar esta campaña.',
+  campaignDeleteForbidden: 'No tienes permiso para eliminar esta campaña.',
+  unauthenticatedUser: 'Usuario no autenticado.',
+  internalError: 'Error interno del servidor.',
+  routeNotFound: 'Ruta no encontrada.',
+} as const;

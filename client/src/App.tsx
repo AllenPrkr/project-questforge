@@ -27,11 +27,13 @@ function mapCampaign(campaign: Awaited<ReturnType<typeof getCampaigns>>[number],
 function AppRoutes() {
   const { currentUser } = useAuth()
   const [campaigns, setCampaigns] = useState<Campaign[]>([])
+  const [isCampaignsLoading, setIsCampaignsLoading] = useState(false)
   const [campaignError, setCampaignError] = useState('')
 
   useEffect(() => {
     if (!currentUser) { setCampaigns([]); return }
-    getCampaigns().then((items) => setCampaigns(items.map(mapCampaign))).catch((error: unknown) => setCampaignError(error instanceof Error ? error.message : 'No se pudieron cargar las campañas.'))
+    setIsCampaignsLoading(true)
+    getCampaigns().then((items) => setCampaigns(items.map(mapCampaign))).catch((error: unknown) => setCampaignError(error instanceof Error ? error.message : 'No se pudieron cargar las campañas.')).finally(() => setIsCampaignsLoading(false))
   }, [currentUser])
 
   async function handleCreateCampaign() {
@@ -54,7 +56,7 @@ function AppRoutes() {
     <Route element={<AppLayout />}>
       <Route path="/" element={<HomePage campaigns={campaigns} monsters={previewMonsters} onCreateCampaign={handleCreateCampaign} />} />
       <Route element={<ProtectedRoute />}>
-        <Route path="/campaigns" element={<CampaignsPage campaigns={campaigns} onCreateCampaign={handleCreateCampaign} onDeleteCampaign={handleDeleteCampaign} error={campaignError} />} />
+        <Route path="/campaigns" element={<CampaignsPage campaigns={campaigns} isLoading={isCampaignsLoading} onCreateCampaign={handleCreateCampaign} onDeleteCampaign={handleDeleteCampaign} error={campaignError} />} />
         <Route path="/notes" element={<NotesPage />} />
       </Route>
       <Route path="/compendium" element={<CompendiumPage />} />

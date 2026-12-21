@@ -77,4 +77,4 @@ GET /api/dnd/{recurso}/{index}
 
 ## Estado del proyecto
 
-Proyecto final de TripleTen — Etapa 1.1 en la rama `stage-frontend`. La interfaz cuenta con estructura TypeScript, componentes reutilizables, rutas, diseño responsive y estado de carga/error para el compendio.
+Proyecto final de TripleTen — Etapa 2 full stack. Incluye autenticación con JWT, campañas privadas por usuario, integración con la API externa de D&D 5e, MongoDB Atlas y despliegues en Render y Vercel.
