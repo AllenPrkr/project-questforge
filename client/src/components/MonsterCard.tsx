@@ -7,8 +7,8 @@ interface MonsterCardProps {
 export function MonsterCard({ monster }: MonsterCardProps) {
   return (
     <article className="monster-card">
-      <div className="monster-art" aria-hidden="true">♞</div>
-      <div><span className="monster-type">CREATURE</span><h3>{monster.name}</h3><p>Ver detalles del recurso</p></div>
+      <div className="monster-card__art" aria-hidden="true">♞</div>
+      <div><span className="monster-card__type">CREATURE</span><h3>{monster.name}</h3><p>Ver detalles del recurso</p></div>
       <button type="button" aria-label={`Abrir ${monster.name}`}>→</button>
     </article>
   )

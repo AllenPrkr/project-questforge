@@ -34,12 +34,12 @@ app.use(errorHandler);
 export { app };
 
 async function startServer(): Promise<void> {
+  app.listen(port, () => console.log(`QuestForge API escuchando en http://localhost:${port}`));
+
   try {
     await connectDatabase();
-    app.listen(port, () => console.log(`QuestForge API escuchando en http://localhost:${port}`));
   } catch (error) {
     console.error('No se pudo conectar con MongoDB:', error);
-    process.exit(1);
   }
 }
 
