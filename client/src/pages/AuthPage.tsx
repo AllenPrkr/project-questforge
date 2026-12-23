@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 
 interface AuthPageProps { mode: 'signin' | 'signup' }
 
@@ -33,4 +33,3 @@ export function AuthPage({ mode }: AuthPageProps) {
     <button className="primary-button" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Cargando…' : isSignUp ? 'Crear cuenta' : 'Iniciar sesión'}</button>
   </form><p className="auth-switch">{isSignUp ? '¿Ya tienes cuenta?' : '¿Todavía no tienes cuenta?'} <Link to={isSignUp ? '/signin' : '/signup'}>{isSignUp ? 'Inicia sesión' : 'Regístrate'}</Link></p></div></section>
 }
-
