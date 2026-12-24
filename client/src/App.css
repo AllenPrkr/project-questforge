@@ -23,3 +23,14 @@ button { cursor: pointer; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 900px) { .sidebar { width: 76px; padding: 24px 10px; }.brand { padding: 0 10px 40px; }.brand > div:last-child, .nav-item:not(.active) { font-size: 0; }.brand-mark { margin: auto; }.nav-item { justify-content: center; padding: 12px 0; }.nav-item span { margin: 0; }.sidebar-footer { display: none; }.content-wrap { padding: 42px 30px 60px; }.monster-strip { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 650px) { .topbar { padding: 0 18px; }.content-wrap { padding: 32px 18px 50px; }.welcome-row { display: block; }.welcome-row .primary-button { margin-top: 24px; }.stats-grid, .campaign-grid, .monster-grid { grid-template-columns: 1fr; }.stats-grid { margin-bottom: 42px; }.section-heading { margin-top: 36px; }.monster-strip { grid-template-columns: 1fr; }.breadcrumb { display: none; }.site-footer { padding: 16px 18px; flex-direction: column; } }
+
+/* Component-level names keep the card styles easy to locate and extend. */
+.campaign-card__title { margin: 10px 0 5px; font-size: 15px; }
+.campaign-card__description { font-size: 10px; color: var(--muted); margin: 0 0 12px; }
+.campaign-card__date { color: #97a39f; font-size: 9px; }
+.campaign-card__menu { border: 0; background: none; color: #9ca8a4; letter-spacing: 2px; }
+.monster-card__content { min-width: 0; }
+.monster-card__title { margin: 3px 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.monster-card__description { color: var(--muted); font-size: 9px; margin: 0; }
+.monster-card__link { margin-left: auto; color: var(--teal); font-size: 18px; text-decoration: none; }
+.monster-card__link:hover { color: var(--ink); }
