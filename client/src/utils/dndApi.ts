@@ -1,4 +1,4 @@
-import { API_URL, MONSTERS_PER_PAGE } from '../config'
+import { getApiUrl, MONSTERS_PER_PAGE } from '../config'
 import type { MonsterListResponse } from '../types'
 
 export async function getMonsters(search = '', offset = 0, signal?: AbortSignal): Promise<MonsterListResponse> {
@@ -6,7 +6,7 @@ export async function getMonsters(search = '', offset = 0, signal?: AbortSignal)
   params.set('offset', String(offset))
   if (search.trim()) params.set('search', search.trim())
 
-  const response = await fetch(`${API_URL}/dnd/monsters?${params.toString()}`, { signal })
+  const response = await fetch(`${getApiUrl()}/dnd/monsters?${params.toString()}`, { signal })
   if (!response.ok) throw new Error('No pudimos cargar el compendio.')
   return response.json() as Promise<MonsterListResponse>
 }
