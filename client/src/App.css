@@ -34,3 +34,19 @@ button { cursor: pointer; }
 .monster-card__description { color: var(--muted); font-size: 9px; margin: 0; }
 .monster-card__link { margin-left: auto; color: var(--teal); font-size: 18px; text-decoration: none; }
 .monster-card__link:hover { color: var(--ink); }
+
+/* En pantallas pequeñas la barra lateral conserva solo los iconos para no invadir el contenido. */
+.icon-button { display: grid; place-items: center; text-decoration: none; }
+@media (max-width: 900px) {
+  .nav-item { font-size: 0; }
+}
+@media (max-width: 650px) {
+  .sidebar { width: 68px; padding: 20px 8px; }
+  .brand { padding: 0 0 40px; }
+  .nav-item { font-size: 0; padding: 12px 0; }
+  .topbar { padding: 0 12px; gap: 8px; }
+  .topbar-actions { gap: 8px; min-width: 0; }
+  .user-name { max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .text-button { white-space: nowrap; }
+  .content-wrap { padding: 28px 16px 50px; }
+}

@@ -10,10 +10,10 @@ export function AppLayout() {
       <aside className="sidebar">
         <div className="brand"><div className="brand-mark">✦</div><div><strong>QuestForge</strong><span>Campaign companion</span></div></div>
         <nav className="main-nav" aria-label="Navegación principal">
-          <NavLink className={navClass} to="/" end><span>⌂</span> Resumen</NavLink>
-          <NavLink className={navClass} to="/campaigns"><span>◈</span> Mis campañas</NavLink>
-          <NavLink className={navClass} to="/compendium"><span>✧</span> Compendio D&D</NavLink>
-          <NavLink className={navClass} to="/notes"><span>▤</span> Notas de sesión</NavLink>
+          <NavLink className={navClass} to="/" end aria-label="Resumen" title="Resumen"><span>⌂</span> Resumen</NavLink>
+          <NavLink className={navClass} to="/campaigns" aria-label="Mis campañas" title="Mis campañas"><span>◈</span> Mis campañas</NavLink>
+          <NavLink className={navClass} to="/compendium" aria-label="Compendio D&D" title="Compendio D&D"><span>✧</span> Compendio D&amp;D</NavLink>
+          <NavLink className={navClass} to="/notes" aria-label="Notas de sesión" title="Notas de sesión"><span>▤</span> Notas de sesión</NavLink>
         </nav>
         <div className="sidebar-footer"><div className="profile-card"><div className="avatar">AP</div><div><strong>Adventurer</strong><span>Dungeon master</span></div><span className="more">•••</span></div></div>
       </aside>
